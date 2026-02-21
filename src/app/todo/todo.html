@@ -1,0 +1,41 @@
+<div class="container">
+    <form (submit)="addNewtask()">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" class="form-control" id="title" [(ngModel)]="taskTitle" name="title"
+                placeholder="Enter task title" required>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input type="text" class="form-control" id="description" [(ngModel)]="taskDescription" name="description"
+                placeholder="Enter task description">
+        </div>
+        <button type="submit" [disabled]="taskTitle.length<3" class="btn btn-primary">Add Task</button>
+    </form>
+
+    <!DOCTYPE html>
+    <table class="table table-striped ">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Title</th>
+                <th scope="col">Description</th>
+                <th scope="col">Status</th>
+                <th scope="col">Update</th>
+                <th scope="col">Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (task of tasks; track $index){
+            <tr>
+                <th scope="row">{{task.id}}</th>
+                <td>{{task.title | titlecase}}</td>
+                <td>{{task?.description | titlecase}}</td>
+                <td><input type="checkbox" (change)="toggleComplete(task.id)" [checked]="task.status"></td>
+                <td><button class="btn btn-sm btn-primary" [disabled]="task.status">Update</button></td>
+                <td><button (click)="deleteTask(task.id)" class="btn btn-sm btn-danger">Delete</button></td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
